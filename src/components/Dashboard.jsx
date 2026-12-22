@@ -47,16 +47,11 @@ export default function Dashboard() {
   }, [patients, searchTerm]);
 
   useEffect(() => {
-    const handleEscape = (e) => {
-      if (e.key === "Escape" && showModal) {
-        setShowModal(false);
-      }
-    };
-    if (showModal && modalRef.current) {
-      modalRef.current.focus();
-      document.addEventListener("keydown", handleEscape);
-    }
-    return () => document.removeEventListener("keydown", handleEscape);
+    const dialog = modalRef.current;
+    if (!showModal || !dialog || dialog.open) return;
+    // The browser keeps focus inside the dialog and closes it on Escape
+    dialog.showModal();
+    dialog.querySelector("input").focus();
   }, [showModal]);
 
   const handleInputChange = (e) => {
@@ -81,6 +76,13 @@ export default function Dashboard() {
       setError(
         "All fields are required. Age must be a number between 0 and 120."
       );
+      return;
+    }
+
+    // A hub never holds more patients than it has beds
+    const hub = hubData.find((item) => item.name === newPatient.hub);
+    if (hub.available === 0) {
+      setError(`${hub.name} is full. Choose another hub.`);
       return;
     }
 
