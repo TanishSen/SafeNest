@@ -1,6 +1,6 @@
 import { Users, User, BedDouble } from "lucide-react";
 
-// Dummy data
+// Sample data. Nothing here is a real patient.
 export const initialPatients = [
   {
     id: "P001",
@@ -69,19 +69,19 @@ export const calculateHubData = (patients) => {
     {
       name: "Hub 1",
       occupied: hubCounts["Hub 1"],
-      available: 5 - hubCounts["Hub 1"],
+      available: Math.max(0, 5 - hubCounts["Hub 1"]),
       color: "#F97316",
     },
     {
       name: "Hub 2",
       occupied: hubCounts["Hub 2"],
-      available: 4 - hubCounts["Hub 2"],
+      available: Math.max(0, 4 - hubCounts["Hub 2"]),
       color: "#FB923C",
     },
     {
       name: "Hub 3",
       occupied: hubCounts["Hub 3"],
-      available: 3 - hubCounts["Hub 3"],
+      available: Math.max(0, 3 - hubCounts["Hub 3"]),
       color: "#FDBA74",
     },
   ];
@@ -97,7 +97,7 @@ export const getCombinedPieData = (hubData) => [
   {
     name: "Available",
     value: hubData.reduce((sum, hub) => sum + hub.available, 0),
-    color: "#FEE2E2",
+    color: "#FED7AA",
   },
 ];
 
@@ -126,31 +126,6 @@ export const getCardsData = (patients, hubData) => [
     icon: <BedDouble size={20} />,
     color: "text-orange-600",
     bgColor: "bg-orange-50",
-  },
-];
-
-// Alert activity timeline
-export const alertTimeline = [
-  {
-    id: 1,
-    patient: "Noah Smith",
-    type: "Out of Range",
-    time: "20 minutes ago",
-    urgency: "medium",
-  },
-  {
-    id: 2,
-    patient: "Liam Brown",
-    type: "Tampered Band",
-    time: "45 minutes ago",
-    urgency: "high",
-  },
-  {
-    id: 3,
-    patient: "Olivia Johnson",
-    type: "Check-in",
-    time: "2 hours ago",
-    urgency: "low",
   },
 ];
 

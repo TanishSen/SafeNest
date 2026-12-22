@@ -21,9 +21,6 @@ export default function HubCapacityChart({ combinedPieData }) {
               outerRadius={100}
               innerRadius={60}
               dataKey="value"
-              label={({ name, percent }) =>
-                `${name} ${(percent * 100).toFixed(0)}%`
-              }
             >
               {combinedPieData.map((entry, index) => (
                 <Cell key={`cell-${index}`} fill={entry.color} />
@@ -42,6 +39,7 @@ export default function HubCapacityChart({ combinedPieData }) {
               verticalAlign="bottom"
               align="center"
               wrapperStyle={{ paddingTop: "10px" }}
+              formatter={(name) => <span className="text-gray-700">{name}</span>}
             />
           </PieChart>
         </ResponsiveContainer>
