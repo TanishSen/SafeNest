@@ -69,19 +69,19 @@ export const calculateHubData = (patients) => {
     {
       name: "Hub 1",
       occupied: hubCounts["Hub 1"],
-      available: Math.max(0, 5 - hubCounts["Hub 1"]),
+      available: 5 - hubCounts["Hub 1"],
       color: "#F97316",
     },
     {
       name: "Hub 2",
       occupied: hubCounts["Hub 2"],
-      available: Math.max(0, 4 - hubCounts["Hub 2"]),
+      available: 4 - hubCounts["Hub 2"],
       color: "#FB923C",
     },
     {
       name: "Hub 3",
       occupied: hubCounts["Hub 3"],
-      available: Math.max(0, 3 - hubCounts["Hub 3"]),
+      available: 3 - hubCounts["Hub 3"],
       color: "#FDBA74",
     },
   ];
