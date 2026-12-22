@@ -14,16 +14,12 @@ import PatientTable from "./PatientTable";
 import BarChartSection from "./BarChartSection";
 import HubDetails from "./HubDetails";
 import AddPatientModal from "./AddPatientModal";
-import "../Dashboard.css";
 
 export default function Dashboard() {
-  console.log("Dashboard component rendered"); // Debugging log
-
   const [patients, setPatients] = useState(initialPatients);
   const [showModal, setShowModal] = useState(false);
-  const [showSidebar, setShowSidebar] = useState(true);
+  const [showSidebar, setShowSidebar] = useState(() => window.innerWidth >= 768);
   const [searchTerm, setSearchTerm] = useState("");
-  const [loading, setLoading] = useState(false);
   const [newPatient, setNewPatient] = useState({
     name: "",
     age: "",
@@ -88,7 +84,8 @@ export default function Dashboard() {
       return;
     }
 
-    const id = `P${String(patients.length + 1).padStart(3, "0")}`;
+    const lastNumber = Math.max(0, ...patients.map((p) => Number(p.id.slice(1))));
+    const id = `P${String(lastNumber + 1).padStart(3, "0")}`;
     const timestamp = new Date().toLocaleString();
     const patient = {
       id,
@@ -119,11 +116,6 @@ export default function Dashboard() {
     );
   };
 
-  // Add a fallback UI to ensure something renders
-  if (!patients || patients.length === 0) {
-    return <div>Loading patients...</div>;
-  }
-
   return (
     <div className="flex h-screen bg-gray-100">
       <Sidebar showSidebar={showSidebar} setShowSidebar={setShowSidebar} />
@@ -142,7 +134,7 @@ export default function Dashboard() {
             </div>
             <div className="space-y-6">
               <HubDetails hubData={hubData} />
-              <BarChartSection growthData={growthData} loading={loading} />
+              <BarChartSection growthData={growthData} />
             </div>
           </div>
         </main>

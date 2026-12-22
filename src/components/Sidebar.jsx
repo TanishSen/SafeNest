@@ -10,29 +10,28 @@ import {
 } from "lucide-react";
 
 export default function Sidebar({ showSidebar, setShowSidebar }) {
-  console.log("Sidebar component rendered"); // Debugging log
-
   return (
     <div
       className={`${
         showSidebar ? "w-64" : "w-16"
-      } bg-orange-600 text-white transition-all duration-300 ease-in-out flex flex-col`}
+      } shrink-0 bg-orange-600 text-white transition-all duration-300 ease-in-out flex flex-col`}
     >
       <div className="flex items-center justify-between p-4">
-        <div className="flex items-center">
-          <Activity size={24} />
-          {showSidebar && (
+        {showSidebar && (
+          <div className="flex items-center">
+            <Activity size={24} />
             <h1 className="text-lg font-semibold ml-2">Safe Nest</h1>
-          )}
-        </div>
+          </div>
+        )}
         <button
           onClick={() => setShowSidebar(!showSidebar)}
-          className="text-white hover:text-orange-200"
+          aria-label="Toggle sidebar"
+          className="border-0 bg-transparent p-2 text-white hover:text-orange-200"
         >
           <Menu size={20} />
         </button>
       </div>
-      <nav className="flex-1 p-4 space-y-2">
+      <nav className="flex-1 px-3 py-4 space-y-2">
         <div className="flex items-center p-2 bg-orange-700 rounded-md">
           <Home size={18} />
           {showSidebar && <span className="ml-3 text-sm">Dashboard</span>}
@@ -60,8 +59,8 @@ export default function Sidebar({ showSidebar, setShowSidebar }) {
           </div>
           {showSidebar && (
             <div className="ml-3">
-              <p className="text-sm font-medium">Hospital Name</p>
-              <p className="text-xs text-orange-200">Administrator</p>
+              <p className="text-sm font-medium text-white">Hospital Name</p>
+              <p className="text-xs text-orange-100">Administrator</p>
             </div>
           )}
         </div>

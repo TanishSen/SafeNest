@@ -1,4 +1,4 @@
-import { PlusCircle, Check, X, AlertTriangle, Edit, Trash } from "lucide-react";
+import { PlusCircle, Check, X, AlertTriangle, Trash } from "lucide-react";
 
 export default function PatientTable({
   filteredPatients,
@@ -6,7 +6,7 @@ export default function PatientTable({
   removePatient,
 }) {
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
+    <div className="bg-white p-6 rounded-lg shadow-sm overflow-x-auto">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-semibold text-gray-900">Patients</h3>
         <button
@@ -49,7 +49,7 @@ export default function PatientTable({
               </td>
               <td className="py-3 px-4">
                 <span
-                  className={`px-2 py-1 rounded-full text-xs font-medium ${
+                  className={`whitespace-nowrap px-2 py-1 rounded-full text-xs font-medium ${
                     patient.bandStatus === "In Range"
                       ? "bg-green-100 text-green-700"
                       : patient.bandStatus === "Out of Range"
@@ -86,11 +86,9 @@ export default function PatientTable({
               </td>
               <td className="py-3 px-4 text-right">
                 <div className="flex space-x-2 justify-end">
-                  <button className="text-orange-600 hover:text-orange-800">
-                    <Edit size={14} />
-                  </button>
                   <button
                     onClick={() => removePatient(patient.id)}
+                    aria-label={`Remove ${patient.name}`}
                     className="text-gray-500 hover:text-red-600"
                   >
                     <Trash size={14} />
