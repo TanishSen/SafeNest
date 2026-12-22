@@ -8,7 +8,7 @@ Everything on screen is sample data from [`src/utils/data.jsx`](src/utils/data.j
 
 ## Run it
 
-You need Node 20.19 or newer.
+You need Node 20 or newer.
 
 ```bash
 npm install
